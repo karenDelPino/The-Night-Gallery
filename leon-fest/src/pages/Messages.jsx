@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { getMessages, createMessage } from "../services/messageService";
 
@@ -79,10 +78,6 @@ export default function Messages() {
 
   return (
     <main className="app messages-page">
-      <Link to="/galeria" className="back-link">
-        ← Volver a la galería
-      </Link>
-
       <header className="lf-message-header">
         <div className="lf-message-symbol">✉</div>
 

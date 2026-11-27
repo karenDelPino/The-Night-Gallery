@@ -316,3 +316,32 @@ h1 {
     border-radius: 8px;
     cursor: pointer;
 }
+/* =========================================
+   ESTRUCTURA GENERAL DE LA APLICACIÓN
+   ========================================= */
+
+.lf-app-layout {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    box-sizing: border-box;
+}
+
+.lf-app-content {
+    width: 100%;
+
+    min-height: 100dvh;
+
+    padding-bottom: calc(
+        100px + env(safe-area-inset-bottom, 0px)
+    );
+
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-bottom: calc(
+        100px + env(safe-area-inset-bottom, 0px)
+    );
+}

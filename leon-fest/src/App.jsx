@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { checkGuestAccess } from "./services/authService";
@@ -8,6 +9,8 @@ import Gallery from "./pages/Gallery";
 import Upload from "./pages/Upload";
 import Messages from "./pages/Messages";
 import Access from "./pages/Access";
+
+import BottomNav from "./components/BottomNav";
 
 import "./App.css";
 
@@ -32,27 +35,32 @@ export default function App() {
       console.error("Error al verificar acceso:", error.message);
 
       setAuthorized(false);
+
       setError("No pudimos conectar. Intentá nuevamente.");
     } finally {
       setChecking(false);
     }
   }
 
-  // Mientras verificamos la sesión
+  // Verificar sesión
+
   if (checking) {
     return (
       <div className="app-loading">
         <h2>LEÓN FEST</h2>
+
         <p>Cargando...</p>
       </div>
     );
   }
 
-  // Si existe un problema de conexión
+  // Error de conexión
+
   if (error) {
     return (
       <div className="app-loading">
         <h2>LEÓN FEST</h2>
+
         <p>{error}</p>
 
         <button onClick={verifyAccess}>Reintentar</button>
@@ -60,20 +68,31 @@ export default function App() {
     );
   }
 
-  // Si el invitado todavía no tiene acceso
+  // Entrada VIP
+
   if (!authorized) {
     return <Access onAccessGranted={() => setAuthorized(true)} />;
   }
 
-  // Si el invitado está autorizado
+  // Aplicación principal
+
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/galeria" element={<Gallery />} />
-        <Route path="/subir" element={<Upload />} />
-        <Route path="/mensajes" element={<Messages />} />
-      </Routes>
+      <div className="lf-app-layout">
+        <div className="lf-app-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+
+            <Route path="/galeria" element={<Gallery />} />
+
+            <Route path="/subir" element={<Upload />} />
+
+            <Route path="/mensajes" element={<Messages />} />
+          </Routes>
+        </div>
+
+        <BottomNav />
+      </div>
     </BrowserRouter>
   );
 }
